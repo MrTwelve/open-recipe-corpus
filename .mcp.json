@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "recipes": {
+      "type": "http",
+      "url": "https://open-recipe-corpus-mcp.henry-douzant.workers.dev/mcp",
+      "tools": ["search_recipes", "get_recipe", "list_facets"]
+    }
+  }
+}
