@@ -110,6 +110,23 @@ values, and every result is also returned as `structuredContent`.
 - **To try it by hand:** run `npx @modelcontextprotocol/inspector`, choose *Streamable HTTP*, enter the URL above,
   then *Connect* → *List Tools*.
 
+### GitHub Copilot demo agent
+
+This fork includes the **Recipe MCP demo** custom agent in `.github/agents/` and a project-level `.mcp.json` pointing
+to `https://open-recipe-corpus-mcp.henry-douzant.workers.dev/mcp`. It uses the public service without a key.
+
+1. Open this fork in the GitHub Copilot app and trust the repository configuration when prompted. Start a new project
+   session and select **Recipe MCP demo** in the agent picker.
+2. Ask: "Use list_facets to show available cuisines, then search for two pierogi recipes and show the ingredients
+   and steps for one, including its attribution." Approve tool calls if prompted.
+3. Check that the response uses `list_facets`, `search_recipes`, and `get_recipe`, and includes the recipe's source
+   and licence. You can also ask for a recipe by ID or request a different number of servings.
+
+If the server is not available, check that the repository is trusted and that project MCP servers are enabled. In
+the app, open **Customize → MCP** and add a custom HTTP server named `recipes` with the URL above and all three tools
+enabled, then start a new session. Repository MCP files are loaded by supported Copilot CLI versions; other clients
+may require their own MCP setup. GitHub's cloud agent uses repository MCP settings on GitHub, not this file.
+
 ### Limits
 
 | Who | Limit | Counted per |
